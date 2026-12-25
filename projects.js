@@ -214,30 +214,6 @@ const PROJECTS = [
     </svg>`
   },
   {
-    id: 'slots-machine',
-    title: 'Lucky Slots',
-    short: 'Păcănele retro arcade cu bani virtuali.',
-    desc: 'Joc interactiv tip slot machine cu vibe retro arcade, animații CSS și simulare de balanță pornind de la 100$ virtuali.',
-    category: 'fun',
-    categoryLabel: 'Jocuri & Fun',
-    language: 'CSS / JS',
-    year: '2025',
-    bg: '#fee2e2',
-    repo: 'https://github.com/dodoloiu1/Slots-Machine',
-    demo: 'https://slots-machine-liard.vercel.app',
-    svg: `<svg viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="44" y="34" width="172" height="92" rx="16" fill="#ef4444" stroke="#111" stroke-width="4"/>
-      <rect x="58" y="50" width="44" height="60" rx="8" fill="#fff" stroke="#111" stroke-width="3.5"/>
-      <rect x="108" y="50" width="44" height="60" rx="8" fill="#fff" stroke="#111" stroke-width="3.5"/>
-      <rect x="158" y="50" width="44" height="60" rx="8" fill="#fff" stroke="#111" stroke-width="3.5"/>
-      <text x="80" y="92" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="34" font-weight="700" fill="#111">7</text>
-      <text x="130" y="92" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="34" font-weight="700" fill="#ef4444">7</text>
-      <text x="180" y="92" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="34" font-weight="700" fill="#111">7</text>
-      <line x1="216" y1="74" x2="234" y2="50" stroke="#111" stroke-width="5" stroke-linecap="round"/>
-      <circle cx="236" cy="48" r="9" fill="#facc15" stroke="#111" stroke-width="3"/>
-    </svg>`
-  },
-  {
     id: 'ojti-rankings',
     title: 'OJTI Rankings',
     short: 'Clasamente pentru Olimpiada Județeană de TIC.',
@@ -280,28 +256,6 @@ const PROJECTS = [
     </svg>`
   },
   {
-    id: 'orar-inf0-educatie',
-    title: 'Orar InfoEducație',
-    short: 'Generator automat de orar școlar în Python.',
-    desc: 'Generator de orar pentru liceu folosind un algoritm greedy care alocă profesori, materii și săli fără suprapuneri sau conflicte.',
-    category: 'ai',
-    categoryLabel: 'AI & Studiu',
-    language: 'Python',
-    year: '2025',
-    bg: '#e0f2fe',
-    repo: 'https://github.com/dodoloiu1/Orar_inf0_educatie',
-    demo: '',
-    svg: `<svg viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="46" y="26" width="168" height="110" rx="14" fill="#fff" stroke="#111" stroke-width="4"/>
-      <rect x="46" y="26" width="168" height="28" rx="10" fill="#0284c7" stroke="#111" stroke-width="4"/>
-      <rect x="66" y="68" width="38" height="22" rx="5" fill="#fde047" stroke="#111" stroke-width="2.5"/>
-      <rect x="112" y="68" width="38" height="22" rx="5" fill="#a7f3d0" stroke="#111" stroke-width="2.5"/>
-      <rect x="158" y="68" width="38" height="22" rx="5" fill="#fbcfe8" stroke="#111" stroke-width="2.5"/>
-      <rect x="66" y="100" width="38" height="22" rx="5" fill="#bfdbfe" stroke="#111" stroke-width="2.5"/>
-      <rect x="112" y="100" width="84" height="22" rx="5" fill="#e5e7eb" stroke="#111" stroke-width="2.5"/>
-    </svg>`
-  },
-  {
     id: 'timetable-weaver',
     title: 'Timetable Weaver',
     short: 'Versiunea TypeScript pentru țesut orare.',
@@ -319,89 +273,6 @@ const PROJECTS = [
       <circle cx="84" cy="54" r="9" fill="#fef08a" stroke="#111" stroke-width="3"/>
       <circle cx="130" cy="82" r="9" fill="#a7f3d0" stroke="#111" stroke-width="3"/>
       <circle cx="176" cy="110" r="9" fill="#fbcfe8" stroke="#111" stroke-width="3"/>
-    </svg>`
-  },
-  {
-    id: 'nss-caragiale',
-    title: 'NSS Caragiale',
-    short: 'Site web dedicat echipei NSS Caragiale.',
-    desc: 'Platformă web construită cu React, TypeScript și Vite pentru proiectele și comunitatea NSS de la C.N. „Ion Luca Caragiale”.',
-    category: 'web',
-    categoryLabel: 'Web Apps',
-    language: 'TypeScript',
-    year: '2025',
-    bg: '#dcfce7',
-    repo: 'https://github.com/dodoloiu1/nss-caragiale',
-    demo: 'https://nss-caragiale-site.vercel.app',
-    svg: `<svg viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="130" cy="80" r="52" fill="#16a34a" stroke="#111" stroke-width="4"/>
-      <path d="M130 42l10 26h28l-22 17 8 27-24-16-24 16 8-27-22-17h28l10-26z" fill="#fff" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/>
-    </svg>`
-  },
-  {
-    id: 'nss-simulation',
-    title: 'NSS Simulation',
-    short: 'Simulare spațială scrisă în Python.',
-    desc: 'Proiect Python de simulare realizat pentru competiția National Space Society.',
-    category: 'hardware',
-    categoryLabel: 'Hardware & C',
-    language: 'Python',
-    year: '2024',
-    bg: '#0f172a',
-    repo: 'https://github.com/dodoloiu1/NSS-SIMULATION',
-    demo: '',
-    svg: `<svg viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="62" cy="40" r="3" fill="#fff"/>
-      <circle cx="198" cy="36" r="2.5" fill="#fff"/>
-      <circle cx="212" cy="112" r="3" fill="#fef08a"/>
-      <circle cx="48" cy="118" r="2" fill="#fff"/>
-      <ellipse cx="130" cy="82" rx="76" ry="26" stroke="#38bdf8" stroke-width="3" stroke-dasharray="6 6"/>
-      <circle cx="130" cy="82" r="26" fill="#2563eb" stroke="#fff" stroke-width="3.5"/>
-      <circle cx="204" cy="76" r="10" fill="#fde047" stroke="#fff" stroke-width="2.5"/>
-    </svg>`
-  },
-  {
-    id: 'novacraft-it',
-    title: 'NovaCraft IT',
-    short: 'Site static IT construit de 4 subagenți AI.',
-    desc: 'Experiment de colaborare multi-agent: un site one-page pentru servicii IT construit simultan de patru subagenți pe patru modele diferite.',
-    category: 'ai',
-    categoryLabel: 'AI & Studiu',
-    language: 'HTML / CSS',
-    year: '2026',
-    bg: '#ffedd5',
-    repo: 'https://github.com/dodoloiu1/novacraft-it',
-    demo: 'https://dodoloiu1.github.io/novacraft-it/',
-    svg: `<svg viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="64" y="34" width="58" height="40" rx="10" fill="#fb923c" stroke="#111" stroke-width="3.5"/>
-      <rect x="138" y="34" width="58" height="40" rx="10" fill="#38bdf8" stroke="#111" stroke-width="3.5"/>
-      <rect x="64" y="88" width="58" height="40" rx="10" fill="#a3e635" stroke="#111" stroke-width="3.5"/>
-      <rect x="138" y="88" width="58" height="40" rx="10" fill="#c084fc" stroke="#111" stroke-width="3.5"/>
-      <text x="93" y="61" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="700" fill="#111">A1</text>
-      <text x="167" y="61" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="700" fill="#111">A2</text>
-      <text x="93" y="115" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="700" fill="#111">A3</text>
-      <text x="167" y="115" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="18" font-weight="700" fill="#111">A4</text>
-    </svg>`
-  },
-  {
-    id: 'pizzeria',
-    title: 'Pizzeria Experiments',
-    short: 'Comparație de landing page-uri pentru o pizzerie.',
-    desc: 'Două experimente rapide de design front-end pentru o pizzerie (pizzeria & pizzeria-deepseek) ca să testez vibe-uri și stiluri CSS diferite.',
-    category: 'fun',
-    categoryLabel: 'Jocuri & Fun',
-    language: 'HTML / CSS',
-    year: '2026',
-    bg: '#ffedd5',
-    repo: 'https://github.com/dodoloiu1/pizzeria',
-    demo: '',
-    svg: `<svg viewBox="0 0 260 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M130 22 L198 128 Q130 144 62 128 Z" fill="#facc15" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M62 128 Q130 144 198 128 L190 114 Q130 128 70 114 Z" fill="#d97706" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
-      <circle cx="130" cy="68" r="10" fill="#ef4444" stroke="#111" stroke-width="3"/>
-      <circle cx="106" cy="100" r="10" fill="#ef4444" stroke="#111" stroke-width="3"/>
-      <circle cx="152" cy="96" r="10" fill="#ef4444" stroke="#111" stroke-width="3"/>
-      <circle cx="128" cy="108" r="5" fill="#16a34a"/>
     </svg>`
   },
   {
@@ -433,9 +304,7 @@ const CRAFT_INGREDIENTS = [
   { id: 'ai', label: 'Gemini AI' },
   { id: 'video', label: 'Curs Video' },
   { id: 'euro', label: 'Buget €' },
-  { id: 'plane', label: 'Avion' },
-  { id: 'pizza', label: 'Pizza' },
-  { id: 'luck', label: 'Noroc 777' }
+  { id: 'plane', label: 'Avion' }
 ];
 
 // Cheile sunt sortate alfabetic: "a+b"
@@ -444,7 +313,5 @@ const CRAFT_RECIPES = {
   'bus+code': { result: 'InfoTB Light', projectId: 'infotb-light' },
   'bike+euro': { result: 'Groningen Budget', projectId: 'groningen-student-budget' },
   'ai+video': { result: 'LearnX', projectId: 'learnx' },
-  'bike+plane': { result: 'Groningen Trip', projectId: 'groningen-trip' },
-  'code+pizza': { result: 'Pizzeria Experiments', projectId: 'pizzeria' },
-  'code+luck': { result: 'Lucky Slots', projectId: 'slots-machine' }
+  'bike+plane': { result: 'Groningen Trip', projectId: 'groningen-trip' }
 };

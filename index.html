@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>razvan.fun — Proiectele lui Lungu Răzvan-Tudor</title>
+  <meta name="description" content="Portofoliu interactiv în stil neal.fun cu proiectele open-source și experimentele web ale lui Lungu Răzvan-Tudor (dodoloiu1)." />
+  <meta property="og:title" content="razvan.fun — Experimente & Proiecte GitHub" />
+  <meta property="og:description" content="Aplicații web, firmware Canon, robotică FTC, planificatoare de Groningen și jocuri — toate într-un loc." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23111111%22/><text x=%2250%22 y=%2268%22 font-family=%22Arial,sans-serif%22 font-size=%2258%22 font-weight=%22800%22 text-anchor=%22middle%22 fill=%22%23FFFFFF%22>r.</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="wordmark" id="wordmark" aria-label="razvan.fun - înapoi sus">
+        razvan<span class="wordmark-dot">.</span>fun
+      </a>
+      <nav class="site-nav" aria-label="Navigație principală">
+        <a href="#proiecte">Proiecte</a>
+        <a href="#mini-craft">Mini-Craft</a>
+        <a href="#despre">Despre</a>
+        <a href="https://github.com/dodoloiu1" target="_blank" rel="noopener noreferrer" class="nav-github">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1 class="hero-title">Un loc cu tot ce am construit și testat pe GitHub.</h1>
+        <p class="hero-sub">
+          Salut, sunt <strong>Lungu Răzvan-Tudor</strong> (<code>@dodoloiu1</code>) — elev pasionat de cod, fotografie, robotică și aplicații simple care chiar rezolvă lucruri.
+        </p>
+
+        <div class="toolbar" role="region" aria-label="Filtrare proiecte">
+          <div class="filter-group" id="filter-group" role="tablist" aria-label="Categorii proiecte"></div>
+          <button type="button" class="surprise-btn" id="surprise-btn" title="Deschide un proiect aleatoriu">
+            <span class="dice-icon" aria-hidden="true">⚄</span>
+            Surprinde-mă
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="proiecte" aria-label="Listă proiecte">
+      <div class="container">
+        <div class="grid-meta">
+          <span id="project-count">Se încarcă proiectele...</span>
+          <label class="search-wrap" aria-label="Caută un proiect">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="search-input" placeholder="Caută un proiect..." autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>
+          Niciun proiect găsit pentru căutarea asta. Încearcă alt cuvânt sau <button type="button" id="reset-filters-btn" class="text-btn">arată toate proiectele</button>.
+        </p>
+      </div>
+    </section>
+
+    <section class="craft-section" id="mini-craft">
+      <div class="container">
+        <div class="craft-box">
+          <div class="craft-header">
+            <h2>Mini-Craft</h2>
+            <p>Combină două ingrediente și descoperă un proiect real din portofoliu (inspirate din Infinite Craft).</p>
+          </div>
+          <div class="craft-arena">
+            <div class="craft-slot" id="slot-a" data-empty="true">Alege #1</div>
+            <span class="craft-op" aria-hidden="true">+</span>
+            <div class="craft-slot" id="slot-b" data-empty="true">Alege #2</div>
+            <span class="craft-op" aria-hidden="true">=</span>
+            <button type="button" class="craft-result" id="craft-result" disabled>?</button>
+          </div>
+          <div class="craft-ingredients" id="craft-ingredients"></div>
+          <div class="craft-footer">
+            <span id="craft-progress">0 / 7 descoperite</span>
+            <button type="button" class="text-btn" id="craft-clear">Resetează selecția</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="despre">
+      <div class="container about-inner">
+        <img
+          src="https://avatars.githubusercontent.com/u/72188730?v=4"
+          alt="Avatar Lungu Răzvan-Tudor"
+          class="about-avatar"
+          width="88"
+          height="88"
+          loading="lazy"
+        />
+        <div class="about-copy">
+          <h2>Despre mine</h2>
+          <p>
+            Îmi place să transform idei mici în unelte rapide și distractive: de la portarea firmware-ului <strong>Magic Lantern pe Canon EOS 2000D</strong> și aplicații pentru transportul din București (<strong>InfoTB Light</strong>), până la site-uri pentru robotică (<strong>ILC ROBOTIX #25145</strong>), fotografie (<strong>@photosby_dodo</strong>) și mutarea mea la studii în <strong>Groningen</strong>.
+          </p>
+          <div class="about-links">
+            <a href="https://github.com/dodoloiu1" target="_blank" rel="noopener noreferrer" class="btn-solid">Profil GitHub</a>
+            <a href="https://github.com/dodoloiu1?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-outline">Toate repo-urile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>razvan.fun · Lungu Răzvan-Tudor</span>
+      <span>București → Groningen · Găzduit pe GitHub Pages</span>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Închide fereastra">✕</button>
+      <div class="modal-preview" id="modal-preview"></div>
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <span class="modal-badge" id="modal-category"></span>
+          <span class="modal-lang" id="modal-lang"></span>
+          <span class="modal-year" id="modal-year"></span>
+        </div>
+        <h2 id="modal-title"></h2>
+        <p id="modal-desc"></p>
+        <div class="modal-actions">
+          <a href="#" id="modal-demo" target="_blank" rel="noopener noreferrer" class="btn-solid">Deschide Live</a>
+          <a href="#" id="modal-repo" target="_blank" rel="noopener noreferrer" class="btn-outline">Vezi codul pe GitHub</a>
+        </div>
+        <div class="modal-nav">
+          <button type="button" class="modal-nav-btn" id="modal-prev">← Anterior</button>
+          <span class="modal-nav-hint">Poți folosi tastele ← → și Esc</span>
+          <button type="button" class="modal-nav-btn" id="modal-next">Următor →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="projects.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -2,6 +2,8 @@
   'use strict';
 
   const state = {
+    lang: 'en',
+    theme: document.documentElement.dataset.theme || 'light',
     category: 'all',
     query: '',
     activeProjectId: null,
@@ -10,19 +12,37 @@
   };
 
   try {
+    const savedLang = localStorage.getItem('razvan-fun-lang');
+    if (savedLang === 'en' || savedLang === 'ro') state.lang = savedLang;
+    const savedTheme = localStorage.getItem('razvan-fun-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') state.theme = savedTheme;
     const saved = JSON.parse(localStorage.getItem('razvan-fun-craft') || '[]');
     if (Array.isArray(saved)) saved.forEach((k) => state.discovered.add(k));
   } catch (_) {}
 
+  const t = () => I18N[state.lang];
+
   const els = {
+    langToggle: document.getElementById('lang-toggle'),
+    themeToggle: document.getElementById('theme-toggle'),
+    heroTitle: document.getElementById('hero-title'),
+    heroSub: document.getElementById('hero-sub'),
+    surpriseLabel: document.getElementById('surprise-label'),
     filterGroup: document.getElementById('filter-group'),
     grid: document.getElementById('projects-grid'),
     count: document.getElementById('project-count'),
     search: document.getElementById('search-input'),
     emptyState: document.getElementById('empty-state'),
+    emptyText: document.getElementById('empty-text'),
     resetFiltersBtn: document.getElementById('reset-filters-btn'),
     surpriseBtn: document.getElementById('surprise-btn'),
     wordmark: document.getElementById('wordmark'),
+    craftSub: document.getElementById('craft-sub'),
+    aboutTitle: document.getElementById('about-title'),
+    aboutDesc: document.getElementById('about-desc'),
+    aboutProfileBtn: document.getElementById('about-profile-btn'),
+    aboutReposBtn: document.getElementById('about-repos-btn'),
+    footerRight: document.getElementById('footer-right'),
     // Modal
     backdrop: document.getElementById('modal-backdrop'),
     modalClose: document.getElementById('modal-close'),
@@ -36,6 +56,7 @@
     modalRepo: document.getElementById('modal-repo'),
     modalPrev: document.getElementById('modal-prev'),
     modalNext: document.getElementById('modal-next'),
+    modalHint: document.getElementById('modal-hint'),
     // Craft
     slotA: document.getElementById('slot-a'),
     slotB: document.getElementById('slot-b'),
@@ -47,6 +68,61 @@
     confettiCanvas: document.getElementById('confetti-canvas')
   };
 
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('razvan-fun-theme', theme);
+    } catch (_) {}
+    els.themeToggle.setAttribute(
+      'aria-label',
+      theme === 'dark' ? t().themeToLight : t().themeToDark
+    );
+  }
+
+  function applyLanguage() {
+    const dict = t();
+    document.documentElement.lang = state.lang;
+    document.title = dict.pageTitle;
+
+    document.querySelectorAll('[data-i18n]').forEach((node) => {
+      const key = node.dataset.i18n;
+      if (dict[key]) node.textContent = dict[key];
+    });
+
+    els.langToggle.textContent = dict.langSwitch;
+    els.langToggle.setAttribute('aria-label', dict.langAria);
+    els.themeToggle.setAttribute(
+      'aria-label',
+      state.theme === 'dark' ? dict.themeToLight : dict.themeToDark
+    );
+
+    els.heroTitle.textContent = dict.heroTitle;
+    els.heroSub.innerHTML = dict.heroSub;
+    els.surpriseLabel.textContent = dict.surprise;
+    els.search.placeholder = dict.searchPlaceholder;
+    els.emptyText.textContent = dict.emptyText;
+    els.resetFiltersBtn.textContent = dict.resetFilters;
+    els.craftSub.textContent = dict.craftSub;
+    els.craftClear.textContent = dict.craftClear;
+    els.aboutTitle.textContent = dict.aboutTitle;
+    els.aboutDesc.innerHTML = dict.aboutDesc;
+    els.aboutProfileBtn.textContent = dict.aboutProfile;
+    els.aboutReposBtn.textContent = dict.aboutRepos;
+    els.footerRight.textContent = dict.footerRight;
+    els.modalDemo.textContent = dict.openLive;
+    els.modalRepo.textContent = dict.viewRepo;
+    els.modalPrev.textContent = dict.prev;
+    els.modalNext.textContent = dict.next;
+    els.modalHint.textContent = dict.hint;
+    els.modalClose.setAttribute('aria-label', dict.closeAria);
+
+    renderFilters();
+    renderGrid();
+    renderCraft();
+    if (state.activeProjectId) openModal(state.activeProjectId, false);
+  }
+
   function getFilteredProjects() {
     const q = state.query.trim().toLowerCase();
     return PROJECTS.filter((p) => {
@@ -55,12 +131,38 @@
       if (!q) return true;
       return (
         p.title.toLowerCase().includes(q) ||
-        p.short.toLowerCase().includes(q) ||
-        p.desc.toLowerCase().includes(q) ||
-        p.language.toLowerCase().includes(q) ||
-        p.categoryLabel.toLowerCase().includes(q)
+        p.short.en.toLowerCase().includes(q) ||
+        p.short.ro.toLowerCase().includes(q) ||
+        p.desc.en.toLowerCase().includes(q) ||
+        p.desc.ro.toLowerCase().includes(q) ||
+        p.language.toLowerCase().includes(q)
       );
     });
+  }
+
+  function buildMediaElement(project, isModal) {
+    const wrap = document.createElement('div');
+    wrap.style.width = '100%';
+    wrap.style.height = '100%';
+    wrap.style.display = 'flex';
+    wrap.style.alignItems = 'center';
+    wrap.style.justifyContent = 'center';
+
+    if (project.shot) {
+      const img = document.createElement('img');
+      img.className = 'tile-shot';
+      img.src = project.shot;
+      img.alt = `${project.title} landing page`;
+      img.loading = isModal ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => {
+        wrap.innerHTML = `<div class="tile-art">${project.svg}</div>`;
+      });
+      wrap.appendChild(img);
+    } else {
+      wrap.innerHTML = `<div class="tile-art">${project.svg}</div>`;
+    }
+    return wrap;
   }
 
   function renderFilters() {
@@ -71,7 +173,7 @@
       btn.className = 'filter-pill' + (state.category === cat.id ? ' active' : '');
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', state.category === cat.id ? 'true' : 'false');
-      btn.textContent = cat.label;
+      btn.textContent = cat.label[state.lang];
       btn.addEventListener('click', () => {
         state.category = cat.id;
         renderFilters();
@@ -82,11 +184,12 @@
   }
 
   function renderGrid() {
+    const dict = t();
     const list = getFilteredProjects();
     els.grid.innerHTML = '';
 
     els.count.textContent =
-      list.length === 1 ? '1 proiect afișat' : `${list.length} proiecte afișate`;
+      list.length === 1 ? dict.countOne : dict.countMany(list.length);
 
     if (list.length === 0) {
       els.emptyState.hidden = false;
@@ -98,36 +201,49 @@
       const card = document.createElement('button');
       card.type = 'button';
       card.className = 'project-card';
-      card.setAttribute('aria-label', `${project.title} — ${project.short}`);
+      card.setAttribute('aria-label', `${project.title} — ${project.short[state.lang]}`);
 
-      const liveBadge = project.demo ? '<span class="tile-live-dot">Live</span>' : '';
+      const frame = document.createElement('div');
+      frame.className = 'tile-frame';
+      frame.style.background = project.bg;
 
-      card.innerHTML = `
-        <div class="tile-frame" style="background: ${project.bg};">
-          ${liveBadge}
-          <div class="tile-art">${project.svg}</div>
-        </div>
-        <h3 class="card-title">${project.title}</h3>
-        <p class="card-sub">${project.short}</p>
-      `;
+      if (project.demo) {
+        const dot = document.createElement('span');
+        dot.className = 'tile-live-dot';
+        dot.textContent = dict.liveBadge;
+        frame.appendChild(dot);
+      }
 
-      card.addEventListener('click', () => openModal(project.id));
+      frame.appendChild(buildMediaElement(project, false));
+
+      const title = document.createElement('h3');
+      title.className = 'card-title';
+      title.textContent = project.title;
+
+      const sub = document.createElement('p');
+      sub.className = 'card-sub';
+      sub.textContent = project.short[state.lang];
+
+      card.append(frame, title, sub);
+      card.addEventListener('click', () => openModal(project.id, true));
       els.grid.appendChild(card);
     });
   }
 
-  function openModal(projectId) {
+  function openModal(projectId, moveFocus) {
     const project = PROJECTS.find((p) => p.id === projectId);
     if (!project) return;
     state.activeProjectId = projectId;
 
     els.modalPreview.style.background = project.bg;
-    els.modalPreview.innerHTML = project.svg;
-    els.modalCategory.textContent = project.categoryLabel;
+    els.modalPreview.innerHTML = '';
+    els.modalPreview.appendChild(buildMediaElement(project, true));
+
+    els.modalCategory.textContent = project.categoryLabel[state.lang];
     els.modalLang.textContent = project.language;
     els.modalYear.textContent = `· ${project.year}`;
     els.modalTitle.textContent = project.title;
-    els.modalDesc.textContent = project.desc;
+    els.modalDesc.textContent = project.desc[state.lang];
     els.modalRepo.href = project.repo;
 
     if (project.demo) {
@@ -139,7 +255,7 @@
 
     els.backdrop.hidden = false;
     document.body.style.overflow = 'hidden';
-    els.modalClose.focus();
+    if (moveFocus) els.modalClose.focus();
   }
 
   function closeModal() {
@@ -154,10 +270,9 @@
     const pool = list.length ? list : PROJECTS;
     const idx = pool.findIndex((p) => p.id === state.activeProjectId);
     const nextIdx = (idx + delta + pool.length) % pool.length;
-    openModal(pool[nextIdx].id);
+    openModal(pool[nextIdx].id, true);
   }
 
-  // Confetti burst (tiny, dependency-free, respects reduced motion)
   function launchConfetti(originX, originY) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const canvas = els.confettiCanvas;
@@ -214,18 +329,18 @@
     requestAnimationFrame(tick);
   }
 
-  // Mini-Craft toy
   function renderCraft() {
+    const dict = t();
     const total = Object.keys(CRAFT_RECIPES).length;
-    els.craftProgress.textContent = `${state.discovered.size} / ${total} descoperite`;
+    els.craftProgress.textContent = dict.craftProgress(state.discovered.size, total);
 
     const [aId, bId] = state.craftSelection;
     const ingA = CRAFT_INGREDIENTS.find((i) => i.id === aId);
     const ingB = CRAFT_INGREDIENTS.find((i) => i.id === bId);
 
-    els.slotA.textContent = ingA ? ingA.label : 'Alege #1';
+    els.slotA.textContent = ingA ? ingA.label[state.lang] : dict.slotA;
     els.slotA.dataset.empty = ingA ? 'false' : 'true';
-    els.slotB.textContent = ingB ? ingB.label : 'Alege #2';
+    els.slotB.textContent = ingB ? ingB.label[state.lang] : dict.slotB;
     els.slotB.dataset.empty = ingB ? 'false' : 'true';
 
     els.craftResult.className = 'craft-result';
@@ -239,8 +354,7 @@
         els.craftResult.textContent = recipe.result;
         els.craftResult.classList.add('found');
         els.craftResult.disabled = false;
-        els.craftResult.title = 'Click ca să deschizi proiectul';
-        els.craftResult.onclick = () => openModal(recipe.projectId);
+        els.craftResult.onclick = () => openModal(recipe.projectId, true);
         if (!state.discovered.has(key)) {
           state.discovered.add(key);
           try {
@@ -248,10 +362,10 @@
           } catch (_) {}
           const rect = els.craftResult.getBoundingClientRect();
           launchConfetti(rect.left + rect.width / 2, rect.top + rect.height / 2);
-          els.craftProgress.textContent = `${state.discovered.size} / ${total} descoperite`;
+          els.craftProgress.textContent = dict.craftProgress(state.discovered.size, total);
         }
       } else {
-        els.craftResult.textContent = 'Nu se leagă încă';
+        els.craftResult.textContent = dict.craftMiss;
         els.craftResult.classList.add('miss');
       }
     } else {
@@ -264,7 +378,7 @@
       btn.type = 'button';
       btn.className =
         'ingredient-btn' + (state.craftSelection.includes(ing.id) ? ' selected' : '');
-      btn.textContent = ing.label;
+      btn.textContent = ing.label[state.lang];
       btn.addEventListener('click', () => {
         const idx = state.craftSelection.indexOf(ing.id);
         if (idx !== -1) {
@@ -280,7 +394,19 @@
     });
   }
 
-  // Event listeners
+  // Controls
+  els.langToggle.addEventListener('click', () => {
+    state.lang = state.lang === 'en' ? 'ro' : 'en';
+    try {
+      localStorage.setItem('razvan-fun-lang', state.lang);
+    } catch (_) {}
+    applyLanguage();
+  });
+
+  els.themeToggle.addEventListener('click', () => {
+    applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+  });
+
   els.search.addEventListener('input', (e) => {
     state.query = e.target.value;
     renderGrid();
@@ -298,7 +424,7 @@
     const pool = getFilteredProjects();
     const list = pool.length ? pool : PROJECTS;
     const pick = list[Math.floor(Math.random() * list.length)];
-    openModal(pick.id);
+    openModal(pick.id, true);
   });
 
   els.wordmark.addEventListener('click', (e) => {
@@ -327,7 +453,6 @@
   });
 
   // Init
-  renderFilters();
-  renderGrid();
-  renderCraft();
+  applyTheme(state.theme);
+  applyLanguage();
 })();
